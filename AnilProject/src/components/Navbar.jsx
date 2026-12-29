@@ -4,7 +4,7 @@ import { BrandBrickMark, CartIcon } from './Icons';
 import './Navbar.css';
 
 export const Navbar = () => {
-  const { activePage, navigate, cartCount, orders, auth, logout, setLoginModalOpen } =
+  const { activePage, navigate, cartCount, orders, auth, logout } =
     useStore();
   const [menuOpen, setMenuOpen] = useState(false);
 
@@ -32,7 +32,7 @@ export const Navbar = () => {
     if (auth.isLoggedIn) {
       logout();
     } else {
-      setLoginModalOpen(true);
+      navigate('login');
     }
   };
 

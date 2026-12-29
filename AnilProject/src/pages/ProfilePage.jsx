@@ -13,7 +13,7 @@ export const ProfilePage = () => {
     cartCount,
     auth,
     logout,
-    setLoginModalOpen,
+    navigate,
   } = useStore();
 
   const [form, setForm] = useState({
@@ -55,7 +55,7 @@ export const ProfilePage = () => {
             <button
               type="button"
               className="btn btn-primary button-sm"
-              onClick={() => setLoginModalOpen(true)}
+              onClick={() => navigate('login')}
             >
               Login
             </button>

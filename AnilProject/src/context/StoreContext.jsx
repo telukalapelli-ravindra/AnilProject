@@ -12,7 +12,6 @@ export const StoreProvider = ({ children }) => {
   const [profile, setProfile] = useState(() => api.loadProfile());
   const [auth, setAuth] = useState(() => api.loadAuth());
 
-  const [loginModalOpen, setLoginModalOpen] = useState(false);
   const [estimatorOpen, setEstimatorOpen] = useState(false);
 
   // Always play the 3D brick opening animation when opening/refreshing the website
@@ -254,7 +253,6 @@ export const StoreProvider = ({ children }) => {
           ...(userInfo.phone ? { phone: userInfo.phone } : {}),
         }));
       }
-      setLoginModalOpen(false);
       pushToast(`Signed in as ${userInfo?.name || profile.name}`);
     },
     [profile.name, pushToast]
@@ -294,8 +292,6 @@ export const StoreProvider = ({ children }) => {
       auth,
       login,
       logout,
-      loginModalOpen,
-      setLoginModalOpen,
       estimatorOpen,
       setEstimatorOpen,
       introActive,
@@ -329,7 +325,6 @@ export const StoreProvider = ({ children }) => {
       auth,
       login,
       logout,
-      loginModalOpen,
       estimatorOpen,
       introActive,
       introKey,

@@ -2,13 +2,14 @@ import { StoreProvider, useStore } from './context/StoreContext';
 import { BrickStage3D } from './components/BrickStage3D';
 import { Navbar } from './components/Navbar';
 import { Footer } from './components/Footer';
-import { LoginModal } from './components/LoginModal';
 import { EstimatorModal } from './components/EstimatorModal';
 import { ToastStack } from './components/ToastStack';
 import { HomePage } from './pages/HomePage';
 import { CartPage } from './pages/CartPage';
 import { OrdersPage } from './pages/OrdersPage';
 import { ProfilePage } from './pages/ProfilePage';
+import { LoginPage } from './pages/LoginPage';
+import { SignupPage } from './pages/SignupPage';
 import { LegalPage } from './pages/LegalPage';
 import { NotFoundPage } from './pages/NotFoundPage';
 
@@ -32,6 +33,10 @@ const AppShell = () => {
         return <OrdersPage />;
       case 'profile':
         return <ProfilePage />;
+      case 'login':
+        return <LoginPage />;
+      case 'signup':
+        return <SignupPage />;
       case 'privacy':
         return <LegalPage docKey="privacy" />;
       case 'terms':
@@ -61,12 +66,11 @@ const AppShell = () => {
       <main id="main-content" style={{ position: 'relative', zIndex: 1 }}>
         {renderPage()}
       </main>
-      {activePage !== 'home' && (
+      {activePage !== 'home' && activePage !== 'login' && activePage !== 'signup' && (
         <div style={{ position: 'relative', zIndex: 1 }}>
           <Footer />
         </div>
       )}
-      <LoginModal />
       <EstimatorModal />
       <ToastStack />
     </>

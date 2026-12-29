@@ -28,7 +28,6 @@ export const HomePage = () => {
     setEstimatorOpen,
     homeRevealed,
     introActive,
-    loginModalOpen,
     estimatorOpen,
   } = useStore();
 
@@ -96,7 +95,7 @@ export const HomePage = () => {
   // Scroll UP / DOWN switches between categories cleanly
   useEffect(() => {
     const onWheel = (e) => {
-      if (introActive || loginModalOpen || estimatorOpen) return;
+      if (introActive || estimatorOpen) return;
       if (Math.abs(e.deltaY) < WHEEL_THRESHOLD) return;
       // Ignore horizontal trackpad gestures
       if (Math.abs(e.deltaX) > Math.abs(e.deltaY)) return;
@@ -124,7 +123,7 @@ export const HomePage = () => {
     };
 
     const onKeyDown = (e) => {
-      if (introActive || loginModalOpen || estimatorOpen) return;
+      if (introActive || estimatorOpen) return;
       const tag = e.target?.tagName;
       if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
 
@@ -156,7 +155,7 @@ export const HomePage = () => {
       window.removeEventListener('wheel', onWheel);
       window.removeEventListener('keydown', onKeyDown);
     };
-  }, [activeSection, estimatorOpen, goSection, introActive, loginModalOpen, shiftProductSlide]);
+  }, [activeSection, estimatorOpen, goSection, introActive, shiftProductSlide]);
 
   const handleTouchStart = (e) => {
     const t = e.touches[0];
@@ -164,7 +163,7 @@ export const HomePage = () => {
   };
 
   const handleTouchEnd = (e) => {
-    if (introActive || loginModalOpen || estimatorOpen) return;
+    if (introActive || estimatorOpen) return;
     const t = e.changedTouches[0];
     const dx = t.clientX - touchStartRef.current.x;
     const dy = t.clientY - touchStartRef.current.y;
